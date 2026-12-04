@@ -11,7 +11,8 @@ __pycache__/
 .env.*
 !.env.example
 
-# Raw Datasets & Archives
+# Raw Datasets & Legacy Pickle Artifacts
 *.csv
 *.zip
+*.pkl
 *.ipynb_checkpoints/
