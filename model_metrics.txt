@@ -1,0 +1,23 @@
+Calories Burnt Prediction Model Report
+======================================
+
+Model Used: XGBoost Regressor (n_estimators=300, learning_rate=0.05, max_depth=5)
+Training Samples : 12000 (80%)
+Testing Samples  : 3000 (20%)
+
+Performance Metrics (Held-Out Test Split, N=3000)
+---------------------------------------------------------
+MAE      : 1.2248 kcal
+MSE      : 3.0385
+R2 Score : 0.9992
+
+Feature Importance
+------------------
+   Feature  Importance
+  Duration    0.902769
+Heart_Rate    0.053627
+       Age    0.024187
+    Gender    0.014676
+    Weight    0.004393
+ Body_Temp    0.000201
+    Height    0.000146

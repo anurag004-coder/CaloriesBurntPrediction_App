@@ -1,0 +1,17 @@
+# Virtual Environments & Cache
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment Secrets
+.env
+.env.*
+!.env.example
+
+# Raw Datasets & Archives
+*.csv
+*.zip
+*.ipynb_checkpoints/

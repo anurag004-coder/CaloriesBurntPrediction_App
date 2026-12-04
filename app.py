@@ -1,5 +1,5 @@
 from pathlib import Path
-import pickle
+import joblib
 
 import numpy as np
 import pandas as pd
@@ -16,7 +16,7 @@ FEATURE_COLUMNS = [
     "Body_Temp",
 ]
 
-MODEL_PATH = Path(__file__).with_name("calories_model.pkl")
+MODEL_PATH = Path(__file__).with_name("calories_model.joblib")
 
 
 st.set_page_config(
@@ -30,11 +30,12 @@ st.set_page_config(
 def load_model():
     if not MODEL_PATH.exists():
         st.error(
-            "Model file not found. Run train_model.py first to create calories_model.pkl.")
+            "Model artifact calories_model.joblib not found. Run train_model.py first."
+        )
         st.stop()
 
-    with MODEL_PATH.open("rb") as model_file:
-        return pickle.load(model_file)
+    # Security notice: joblib deserializes Python objects; load only trusted artifacts.
+    return joblib.load(MODEL_PATH)
 
 
 model = load_model()
